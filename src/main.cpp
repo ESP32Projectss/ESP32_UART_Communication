@@ -1,18 +1,17 @@
 #include <Arduino.h>
+#include "MyGPS.h"
 
-// put function declarations here:
-int myFunction(int, int);
+#define RXD2 16
+#define TXD2 17
+#define GPS_BAUD 9600
+
+MyGPS gps(Serial2, RXD2, TXD2, GPS_BAUD);
 
 void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+    gps.begin();
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-}
-
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+    gps.readData();
+    delay(1000);
 }
